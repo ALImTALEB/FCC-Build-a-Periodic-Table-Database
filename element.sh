@@ -46,7 +46,7 @@ if [[ $1 =~ ^[0-9]+$ ]]
       boiling_point_celsius=$($PSQL "SELECT boiling_point_celsius FROM elements FULL JOIN properties USING (atomic_number) FULL JOIN types USING (type_id) WHERE name='$1';")
       if [[ -z "$name" || -z "$symbol" || -z "$atomic_number" ]]
       then
-        echo "I could not find that element in the database."
+        echo "I could not find that element in the database." 
       else
         echo -e "The element with atomic number $atomic_number is ${name} ($symbol). It's a $type, with a mass of $atomic_mass amu. $name has a melting point of $melting_point_celsius celsius and a boiling point of $boiling_point_celsius celsius."
       fi
