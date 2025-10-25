@@ -34,7 +34,7 @@ if [[ $1 =~ ^[0-9]+$ ]]
       then
         echo "I could not find that element in the database."
       else
-        echo -e "The element with atomic number $atomic_number is ${name} ($symbol). It's a $type, with a mass of $atomic_mass amu. $name has a melting point of $melting_point_celsius celsius and a boiling point of $boiling_point_celsius celsius."
+          echo -e "The element with atomic number $atomic_number is ${name} ($symbol). It's a $type, with a mass of $atomic_mass amu. $name has a melting point of $melting_point_celsius celsius and a boiling point of $boiling_point_celsius celsius."
       fi
     else
       atomic_number=$($PSQL "SELECT name FROM elements WHERE name='$1';")
